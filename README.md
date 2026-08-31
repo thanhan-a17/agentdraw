@@ -26,6 +26,7 @@ The demo writes:
 - `src/geometry.js` — points, lines, intersections, and one-point projection.
 - `src/drawing.js` — SVG document/layer writer.
 - `src/render.js` — resvg inspection renderer.
-- `src/studies.js` — a fully parameterized perspective study.
+- `src/studies.js` — a fully parameterized one-point perspective study.
+- `src/vortex.js` — a 64-blade radial construction with a three-lobed counterform.
 
 This is deliberately a compact foundation. The next useful additions are named scalar dimensions/ratios, two-point perspective, Bézier continuity constraints, and path booleans.
