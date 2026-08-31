@@ -1,25 +1,27 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { createVortexRedraw, renderSVG } from '../src/index.js';
+import { createPerspectiveStudy, createVortexRedraw, renderSVG } from '../src/index.js';
 
-const [, , command, ...args] = process.argv;
-const value = (flag) => {
-  const index = args.indexOf(flag);
-  return index >= 0 ? args[index + 1] : undefined;
+const usage = 'Usage: agentdraw draw --preset <perspective|vortex> --out <directory> [--scale <number>]';
+const args = process.argv.slice(2);
+const getOption = (name, fallback) => {
+  const index = args.indexOf(name);
+  return index === -1 ? fallback : args[index + 1];
 };
 
-if (command !== 'draw' || value('--preset') !== 'vortex' || !value('--out')) {
-  console.error('Usage: agentdraw draw --preset vortex --out <directory>');
-  process.exit(1);
-}
+if (args[0] !== 'draw') throw new Error(usage);
+const preset = getOption('--preset');
+const destination = getOption('--out');
+const scale = Number(getOption('--scale', '2'));
+const factories = { perspective: createPerspectiveStudy, vortex: createVortexRedraw };
+if (!factories[preset] || !destination || !Number.isFinite(scale) || scale <= 0) throw new Error(usage);
 
-const output = resolve(value('--out'));
-await mkdir(output, { recursive: true });
-const svg = createVortexRedraw().toSVG({ includeGuides: false });
-const svgPath = resolve(output, 'vortex.svg');
-const pngPath = resolve(output, 'vortex@2x.png');
+const out = resolve(destination);
+await mkdir(out, { recursive: true });
+const svg = factories[preset]().toSVG({ includeGuides: preset === 'perspective' });
+const svgPath = resolve(out, `${preset}.svg`);
+const pngPath = resolve(out, `${preset}@${scale}x.png`);
 await writeFile(svgPath, svg);
-const inspection = await renderSVG(svg, pngPath, { scale: 2, background: '#000000' });
-console.log(`Wrote ${svgPath}`);
-console.log(`Rendered ${inspection.width}×${inspection.height} ${pngPath}`);
+const inspection = await renderSVG(svg, pngPath, { scale, background: '#000000' });
+console.log(JSON.stringify({ preset, svg: svgPath, png: pngPath, width: inspection.width, height: inspection.height }));
