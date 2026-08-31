@@ -1,0 +1,17 @@
+{
+  "name": "agentdraw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parametric, constraint-led SVG construction for agent-assisted drawing.",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/perspective-mark.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
