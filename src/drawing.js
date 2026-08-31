@@ -31,8 +31,7 @@ export class Drawing {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(this.width)} ${n(this.height)}" width="${n(this.width)}" height="${n(this.height)}" role="img" aria-labelledby="title desc">
   <title id="title">${esc(this.title)}</title>
   <desc id="desc">${esc(this.description)}</desc>
-  ${defs}
-  <g id="background">${background}</g>
+${defs ? `  ${defs}\n` : ''}  <g id="background">${background}</g>
   <g id="guides" fill="none" aria-label="Construction guides">${guides}</g>
   <g id="artwork" aria-label="Final artwork">${artwork}</g>
 </svg>

@@ -4,12 +4,38 @@
   "private": true,
   "type": "module",
   "description": "Parametric, constraint-led SVG construction for agent-assisted drawing.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thanhan-a17/agentdraw.git"
+  },
+  "homepage": "https://github.com/thanhan-a17/agentdraw#readme",
+  "bugs": {
+    "url": "https://github.com/thanhan-a17/agentdraw/issues"
+  },
+  "keywords": [
+    "svg",
+    "parametric-design",
+    "generative-art",
+    "geometry",
+    "agent-assisted"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "examples/perspective-mark.js",
+    "examples/vortex-redraw.js",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test",
     "demo": "node examples/perspective-mark.js",
     "redraw": "node examples/vortex-redraw.js"
   },
-  "bin": { "agentdraw": "bin/agentdraw.js" },
+  "bin": {
+    "agentdraw": "bin/agentdraw.js"
+  },
   "engines": {
     "node": ">=22"
   },

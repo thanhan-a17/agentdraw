@@ -1,0 +1,7 @@
+# This repository is intentionally private to npm; keep accidental package
+# contents narrow if that policy changes later.
+.github/
+out/
+test/
+examples/
+*.tgz

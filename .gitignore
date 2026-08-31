@@ -1,2 +1,9 @@
 node_modules/
 test/fixtures/
+*.tgz
+
+# Local client/design studies are not part of the public project.
+examples/t4-*.js
+out/t4-*.svg
+out/t4-*.png
+out/release-check/

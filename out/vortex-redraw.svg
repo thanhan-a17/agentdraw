@@ -2,7 +2,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="title desc">
   <title id="title">AgentDraw — radial vortex reconstruction</title>
   <desc id="desc">A 64-blade directional radial construction with tapered blades and a three-lobed central counterform.</desc>
-  
   <g id="background"><rect id="background" x="0" y="0" width="1200" height="900" fill="#000000"/></g>
   <g id="guides" fill="none" aria-label="Construction guides"></g>
   <g id="artwork" aria-label="Final artwork"><path id="blade-0" d="M 598.464 344.509 Q 556.583 315.623 516.930 293.266 Q 519.040 291.208 521.981 291.011 Q 578.899 311.100 601.536 344.509 Q 605.700 345.908 598.464 344.509 Z" fill="#222222"/>
