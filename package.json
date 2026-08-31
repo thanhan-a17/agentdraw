@@ -9,6 +9,7 @@
     "demo": "node examples/perspective-mark.js",
     "redraw": "node examples/vortex-redraw.js"
   },
+  "bin": { "agentdraw": "bin/agentdraw.js" },
   "engines": {
     "node": ">=22"
   },
